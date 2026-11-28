@@ -104,6 +104,8 @@ public class HomeController {
         model.addAttribute("menuItems", items);
         model.addAttribute("keyword", keyword); // ආපහු සර්ච් එක පෙන්නන්න
         model.addAttribute("shopId", shopId);
+        Shop shop = shopRepository.findById(shopId).orElse(null);
+        model.addAttribute("shop", shop);
         return "menu"; // ඔයාගේ menu.html පේජ් එක
     }
 
