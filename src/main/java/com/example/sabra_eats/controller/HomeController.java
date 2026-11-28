@@ -108,7 +108,7 @@ public class HomeController {
     }
 
     // 5. කඩේක Menu එක පෙන්වීම
-    @GetMapping("/shop/{id}")
+    /* @GetMapping("/shop/{id}")
     public String viewShopMenu(@PathVariable("id") Long id, Model model) {
         Shop shop = shopRepository.findById(id).orElse(null);
         List<MenuItem> menuItems = menuItemRepository.findByShopId(id);
@@ -117,5 +117,5 @@ public class HomeController {
         model.addAttribute("menuItems", menuItems);
 
         return "menu";
-    }
+    }*/
 }
