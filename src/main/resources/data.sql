@@ -14,14 +14,11 @@ INSERT IGNORE INTO `orders` (`order_id`, `user_id`, `item_name`, `price`, `quant
 (5, 2, 'Chicken Burger', 350, 1, 'PENDING', 350),
 (6, 2, 'Fruit Salad', 150, 1, 'PENDING', 150);
 
-
-INSERT IGNORE INTO `shops` (`shop_id`, `shop_name`, `owner_name`, `phone`, `location`, `image`) VALUES
-(1, 'Matta Canteen', 'Asela Perera', '0711234567', 'Near the Play Ground', NULL),
-(2, 'Samanala Lodge', 'Anura Silva', '0777654321', 'Near the Agree Faculty', NULL),
-(6, 'Royal Box', NULL, NULL, 'Front the campus main gate', '1783530173820_OIP (2).webp');
-
+INSERT IGNORE INTO `shops` (`shop_id`, `shop_name`, `location`, `image`) VALUES
+(1, 'Matta Canteen', 'Near the Play Ground', NULL),
+(2, 'Samanala Lodge', 'Near the Agree Faculty', NULL),
+(6, 'Royal Box', 'Front the campus main gate', '1783530173820_OIP (2).webp');
 
 INSERT IGNORE INTO `users` (`user_id`, `name`, `email`, `password`, `phone`, `role`) VALUES
 (1, 'Janeesha', 'janeeshasilva@gmail.com', '0502', '0750855218', 'ADMIN'),
 (2, 'janeesha hansaka', 'infodigitalmarket.lk@gmail.com', '0502', NULL, 'USER');
-
