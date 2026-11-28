@@ -15,9 +15,9 @@ INSERT IGNORE INTO `orders` (`order_id`, `user_id`, `item_name`, `price`, `quant
 (6, 2, 'Fruit Salad', 150, 1, 'PENDING', 150);
 
 INSERT IGNORE INTO `shops` (`shop_id`, `shop_name`, `location`, `image`) VALUES
-(1, 'Matta Canteen', 'Near the Play Ground', NULL),
-(2, 'Samanala Lodge', 'Near the Agree Faculty', NULL),
-(6, 'Royal Box', 'Front the campus main gate', '1783530173820_OIP (2).webp');
+(1, 'Matta Canteen', 'Near the Play Ground', 'matta.jpg'),
+(2, 'Samanala Lodge', 'Near the Agree Faculty', 'samanala.jpg'),
+(6, 'Royal Box', 'Front the campus main gate', 'royalbox.jpg');
 
 INSERT IGNORE INTO `users` (`user_id`, `name`, `email`, `password`, `phone`, `role`) VALUES
 (1, 'Janeesha', 'janeeshasilva@gmail.com', '0502', '0750855218', 'ADMIN'),
