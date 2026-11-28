@@ -6,13 +6,13 @@ INSERT IGNORE INTO `menu_items` (`item_id`, `shop_id`, `item_name`, `price`) VAL
 (6, 2, 'Fruit Salad', 150),
 (7, 1, 'Koththu', 500);
 
-INSERT IGNORE INTO `orders` (`order_id`, `user_id`, `shop_id`, `total_price`, `status`, `order_time`, `item_name`, `price`, `quantity`) VALUES
-(1, 2, NULL, 350, 'PENDING', '2026-07-09 10:01:20', 'Chicken Burger', 350, 1),
-(2, 2, NULL, 150, 'PENDING', '2026-07-09 10:01:20', 'Fruit Salad', 150, 1),
-(3, 2, NULL, 150, 'COOKING', '2026-07-09 10:01:20', 'Fruit Salad', 150, 1),
-(4, 2, NULL, 350, 'COOKING', '2026-07-09 10:01:20', 'Chicken Burger', 350, 1),
-(5, 2, NULL, 350, 'PENDING', '2026-07-09 11:56:01', 'Chicken Burger', 350, 1),
-(6, 2, NULL, 150, 'PENDING', '2026-07-09 11:56:01', 'Fruit Salad', 150, 1);
+INSERT IGNORE INTO `orders` (`order_id`, `user_id`, `item_name`, `price`, `quantity`, `status`, `total_price`) VALUES
+(1, 2, 'Chicken Burger', 350, 1, 'PENDING', 350),
+(2, 2, 'Fruit Salad', 150, 1, 'PENDING', 150),
+(3, 2, 'Fruit Salad', 150, 1, 'COOKING', 150),
+(4, 2, 'Chicken Burger', 350, 1, 'COOKING', 350),
+(5, 2, 'Chicken Burger', 350, 1, 'PENDING', 350),
+(6, 2, 'Fruit Salad', 150, 1, 'PENDING', 150);
 
 
 INSERT IGNORE INTO `shops` (`shop_id`, `shop_name`, `owner_name`, `phone`, `location`, `image`) VALUES
