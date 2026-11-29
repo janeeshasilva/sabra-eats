@@ -1,17 +1,17 @@
 package com.example.sabra_eats.controller;
 
-import com.example.sabra_eats.entity.Order;
-import com.example.sabra_eats.repository.OrderRepository;
 import com.example.sabra_eats.entity.Cart;
 import com.example.sabra_eats.entity.MenuItem;
+import com.example.sabra_eats.entity.Order;
 import com.example.sabra_eats.entity.User;
 import com.example.sabra_eats.repository.CartRepository;
 import com.example.sabra_eats.repository.MenuItemRepository;
+import com.example.sabra_eats.repository.OrderRepository;
+import com.example.sabra_eats.service.TelegramService;
 import jakarta.servlet.http.HttpSession;
-//import jakarta.transaction.Transactional;
-import org.springframework.transaction.annotation.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -30,21 +30,24 @@ public class CartController {
     @Autowired
     private MenuItemRepository menuItemRepository;
 
-    // 1. Cart එකට කෑම එකතු කිරීම
-    @GetMapping("/shop/{shopId}/item/{itemId}/addToCart")
-    public String addToCart(@PathVariable("shopId") Long shopId, @PathVariable("itemId") Long itemId, HttpSession session) {
+    @Autowired
+    private TelegramService telegramService;
 
-        // යූසර් ලොග් වෙලාද බලනවා
+    // 1. Cart ekata item ekak add karanawa
+    @GetMapping("/shop/{shopId}/item/{itemId}/addToCart")
+    public String addToCart(@PathVariable("shopId") Long shopId,
+                            @PathVariable("itemId") Long itemId,
+                            HttpSession session) {
+
         User user = (User) session.getAttribute("loggedInUser");
         if (user == null) {
-            return "redirect:/login"; // ලොග් වෙලා නැත්නම් login page එකට යවනවා
+            return "redirect:/login";
         }
 
-        // කෑම එකේ විස්තර ගන්නවා
         MenuItem menuItem = menuItemRepository.findById(itemId)
                 .orElseThrow(() -> new IllegalArgumentException("Invalid item Id:" + itemId));
 
-        // Cart එකට අලුත් අයිටම් එකක් හදනවා
+        // Me user ge cart eke me item eka kalin thiyenawada balanawa
         Cart cartItem = cartRepository
                 .findByUserIdAndMenuItemId(user.getId(), menuItem.getItem_id());
 
@@ -60,32 +63,30 @@ public class CartController {
         }
 
         cartRepository.save(cartItem);
-        return "redirect:/shop/" + shopId; // ආපහු කඩේ මෙනු එකටම යනවා
+        return "redirect:/shop/" + shopId;
     }
 
-    // 2. Cart Page එක පෙන්වීම
+    // 2. Cart page eka pennanawa
     @GetMapping("/cart")
     public String viewCart(Model model, HttpSession session) {
 
-        // යූසර් ලොග් වෙලාද බලනවා
         User user = (User) session.getAttribute("loggedInUser");
         if (user == null) {
             return "redirect:/login";
         }
 
-        // මේ යූසර්ගේ Cart එකේ තියෙන දේවල් විතරක් Database එකෙන් ගන්නවා
         List<Cart> cartItems = cartRepository.findByUserId(user.getId());
 
-        // මුළු ගාන (Total Price) එකතු කරනවා
-        double grandTotal = cartItems.stream().mapToDouble(item -> item.getPrice() * item.getQuantity()).sum();
+        double grandTotal = cartItems.stream()
+                .mapToDouble(item -> item.getPrice() * item.getQuantity())
+                .sum();
 
-        // HTML එකට Data යවනවා
         model.addAttribute("cartItems", cartItems);
         model.addAttribute("total", grandTotal);
-        return "cart"; // cart.html පේජ් එක ලෝඩ් කරනවා
+        return "cart";
     }
 
-    // 3. Checkout කිරීම (Order එක දැම්මට පස්සේ Cart එක හිස් කිරීම)
+    // 3. Checkout: order eka daala cart eka hisa karanawa, Telegram message ekak yawanawa
     @Transactional
     @GetMapping("/cart/checkout")
     public String checkout(HttpSession session) {
@@ -100,41 +101,50 @@ public class CartController {
             return "redirect:/cart";
         }
 
+        StringBuilder msg = new StringBuilder("🍔 New Order!\nCustomer: " + user.getName() + "\n");
+        double orderTotal = 0;
+
         for (Cart item : cartItems) {
+            double lineTotal = item.getPrice() * item.getQuantity();
+
             Order order = new Order();
             order.setUserId(user.getId());
             order.setItemName(item.getItemName());
             order.setPrice(item.getPrice());
             order.setQuantity(item.getQuantity());
             order.setStatus("PENDING");
-
-            // 🌟 අලුතින් මේ පේළිය විතරක් එකතු කරන්න 🌟
-            order.setTotalPrice(item.getPrice() * item.getQuantity());
-
+            order.setTotalPrice(lineTotal);
             orderRepository.save(order);
+
+            msg.append(item.getItemName())
+                    .append(" x").append(item.getQuantity())
+                    .append(" = ").append(lineTotal).append("\n");
+            orderTotal += lineTotal;
         }
 
         cartRepository.deleteAll(cartItems);
 
+        msg.append("Total: Rs. ").append(orderTotal);
+        telegramService.sendMessage(msg.toString());
+
         return "redirect:/cart?ordered=true";
     }
 
-    // 4. My Orders පිටුව පෙන්වීම
+    // 4. My Orders page eka
     @GetMapping("/orders")
     public String viewMyOrders(HttpSession session, Model model) {
         User user = (User) session.getAttribute("loggedInUser");
 
         if (user != null) {
-            // යූසර්ගේ ID එකට අදාල Orders ටික OrderRepository හරහා ගන්නවා
             List<Order> myOrders = orderRepository.findByUserId(user.getId());
             model.addAttribute("myOrders", myOrders);
-            return "orders"; // orders.html ෆයිල් එකට යනවා
+            return "orders";
         } else {
-            return "redirect:/login"; // ලොග් වෙලා නැත්නම් ලොගින් එකට යවනවා
+            return "redirect:/login";
         }
     }
 
-    // 5. Cart එකෙන් එක කෑමක් මකා දැමීම
+    // 5. Cart eken item ekak remove karanawa (own cart item witharai)
     @GetMapping("/cart/remove/{id}")
     public String removeFromCart(@PathVariable("id") Long id, HttpSession session) {
         User user = (User) session.getAttribute("loggedInUser");
