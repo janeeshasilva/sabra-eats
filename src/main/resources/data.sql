@@ -1,10 +1,10 @@
-INSERT IGNORE INTO `menu_items` (`item_id`, `shop_id`, `item_name`, `price`) VALUES
-(1, 1, 'Chicken Rice & Curry', 250),
-(2, 1, 'Egg Fried Rice', 300),
-(3, 1, 'Parotta with Gravy', 60),
-(5, 2, 'Chicken Burger', 350),
-(6, 2, 'Fruit Salad', 150),
-(7, 1, 'Koththu', 500);
+INSERT IGNORE INTO `menu_items` (`item_id`, `shop_id`, `item_name`, `price`, `image`) VALUES
+(1, 1, 'Chicken Rice & Curry', 250, 'rice.jpg'),
+(2, 1, 'Egg Fried Rice', 300, 'fried-rice.jpg'),
+(3, 1, 'Parotta with Gravy', 60, 'parata.jpg'),
+(5, 2, 'Chicken Burger', 350, 'burger.jpg'),
+(6, 2, 'Fruit Salad', 150, 'salad.jpg'),
+(7, 1, 'Koththu', 500, 'kottu.jpg');
 
 INSERT IGNORE INTO `orders` (`order_id`, `user_id`, `item_name`, `price`, `quantity`, `status`, `total_price`) VALUES
 (1, 2, 'Chicken Burger', 350, 1, 'PENDING', 350),

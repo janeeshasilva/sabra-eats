@@ -15,6 +15,8 @@ public class MenuItem {
 
     private String item_name;
     private double price;
+    private String image;
+
 
     // Getters and Setters
     public Long getItem_id() { return item_id; }
@@ -33,4 +35,13 @@ public class MenuItem {
 
     public double getPrice() { return price; }
     public void setPrice(double price) { this.price = price; }
+
+
+    public String getImage() {
+        return image;
+    }
+
+    public void setImage(String image) {
+        this.image = image;
+    }
 }

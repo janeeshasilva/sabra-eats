@@ -74,13 +74,24 @@ public class HomeController {
 
     // 3. කෑමක් ඇතුලත් කිරීම (Admin Only)
     @PostMapping("/shop/{id}/addItem")
-    public String addMenuItem(@PathVariable("id") Long shopId, @ModelAttribute MenuItem menuItem, HttpSession session) {
+    public String addMenuItem(@PathVariable("id") Long shopId,
+                              @RequestParam("name") String name,
+                              @RequestParam("price") double price,
+                              @RequestParam(value = "image", required = false) String image,
+                              HttpSession session) {
         User user = (User) session.getAttribute("loggedInUser");
-        if (user == null || !"ADMIN".equals(user.getRole())) {
+        if (user == null || !"ADMIN".equalsIgnoreCase(user.getRole())) {
             return "redirect:/shop/" + shopId;
         }
 
+        MenuItem menuItem = new MenuItem();
         menuItem.setShopId(shopId);
+        menuItem.setName(name);
+        menuItem.setPrice(price);
+        if (image != null && !image.isBlank()) {
+            menuItem.setImage(image.trim());
+        }
+
         menuItemRepository.save(menuItem);
         return "redirect:/shop/" + shopId;
     }
