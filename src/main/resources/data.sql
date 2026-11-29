@@ -4,7 +4,7 @@ INSERT IGNORE INTO `menu_items` (`item_id`, `shop_id`, `item_name`, `price`, `im
 (3, 1, 'Parotta with Gravy', 60, 'parata.jpg'),
 (5, 2, 'Chicken Burger', 350, 'burger.jpg'),
 (6, 2, 'Fruit Salad', 150, 'friutsalad.jpg'),
-(7, 1, 'Koththu', 500, 'kottu.jpg');
+(7, 1, 'Koththu', 500, 'kottu.jpg'),
 (8, 1, 'Ice', 50, 'ice.jpg');
 
 
