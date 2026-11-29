@@ -1,16 +1,16 @@
 package com.example.sabra_eats.controller;
 
-import jakarta.servlet.http.HttpSession;
-import com.example.sabra_eats.entity.User;
-import org.springframework.web.multipart.MultipartFile;
 import com.example.sabra_eats.entity.MenuItem;
 import com.example.sabra_eats.entity.Shop;
+import com.example.sabra_eats.entity.User;
 import com.example.sabra_eats.repository.MenuItemRepository;
 import com.example.sabra_eats.repository.ShopRepository;
+import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
 
@@ -96,7 +96,7 @@ public class HomeController {
         return "redirect:/shop/" + shopId;
     }
 
-    // 4. කෑමක් මකා දැමීම (Admin Only)
+    // 4. අදාළ Shop එකේ Menu එක පෙන්වීම (Search සමඟ)
     @GetMapping("/shop/{shopId}")
     public String showMenu(@PathVariable("shopId") Long shopId,
                            @RequestParam(value = "keyword", required = false) String keyword,
@@ -104,31 +104,17 @@ public class HomeController {
 
         List<MenuItem> items;
 
-        // keyword එකක් ඇවිත් තියෙනවා නම් ඒ අනුව Filter කරනවා
-        if (keyword != null && !keyword.isEmpty()) {
-            items = menuItemRepository.findByItemNameContainingIgnoreCase(keyword);
+        if (keyword != null && !keyword.trim().isEmpty()) {
+            items = menuItemRepository.findByShopIdAndKeyword(shopId, keyword.trim());
         } else {
-            // නැත්නම් ඔක්කොම ටික ගන්නවා
-            items = menuItemRepository.findAll();
+            items = menuItemRepository.findByShopId(shopId);
         }
 
         model.addAttribute("menuItems", items);
-        model.addAttribute("keyword", keyword); // ආපහු සර්ච් එක පෙන්නන්න
+        model.addAttribute("keyword", keyword);
         model.addAttribute("shopId", shopId);
         Shop shop = shopRepository.findById(shopId).orElse(null);
         model.addAttribute("shop", shop);
-        return "menu"; // ඔයාගේ menu.html පේජ් එක
-    }
-
-    // 5. කඩේක Menu එක පෙන්වීම
-    /* @GetMapping("/shop/{id}")
-    public String viewShopMenu(@PathVariable("id") Long id, Model model) {
-        Shop shop = shopRepository.findById(id).orElse(null);
-        List<MenuItem> menuItems = menuItemRepository.findByShopId(id);
-
-        model.addAttribute("shop", shop);
-        model.addAttribute("menuItems", menuItems);
-
         return "menu";
-    }*/
+    }
 }

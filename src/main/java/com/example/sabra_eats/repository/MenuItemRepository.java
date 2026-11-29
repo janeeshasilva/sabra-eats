@@ -11,10 +11,10 @@ import java.util.List;
 @Repository
 public interface MenuItemRepository extends JpaRepository<MenuItem, Long> {
 
-    // කලින් හදපු Search Bar එකට අදාල කෝඩ් එක
-    @Query("SELECT m FROM MenuItem m WHERE LOWER(m.item_name) LIKE LOWER(CONCAT('%', :keyword, '%'))")
-    List<MenuItem> findByItemNameContainingIgnoreCase(@Param("keyword") String keyword);
-
-    // 🌟 අලුතෙන් එකතු කළ යුතු කොටස (Shop ID එකෙන් කෑම හොයන්න)
+    // Shop ID එකෙන් විතරක් කෑම හොයන්න
     List<MenuItem> findByShopId(Long shopId);
+
+    // Shop ID එක සහ Keyword එක දෙකෙන්ම කෑම හොයන්න (Search bar )
+    @Query("SELECT m FROM MenuItem m WHERE m.shopId = :shopId AND LOWER(m.item_name) LIKE LOWER(CONCAT('%', :keyword, '%'))")
+    List<MenuItem> findByShopIdAndKeyword(@Param("shopId") Long shopId, @Param("keyword") String keyword);
 }
