@@ -7,7 +7,7 @@
 <main class="container py-4">
     <div class="d-flex justify-content-between align-items-center mb-4 gap-2 flex-wrap">
         <h1 class="mb-0">Admin dashboard 👨‍🍳</h1>
-        <a th:href="@{/}" class="btn btn-ghost">View canteens</a>
+        <a th:href="@{/}" class="btn btn-ghost">View shops</a>
     </div>
 
     <section class="panel mb-4">
@@ -52,7 +52,7 @@
                 <form th:action="@{/admin/menu/add}" method="post">
                     <div class="mb-3"><label class="form-label">Dish name</label><input type="text" name="name" class="form-control" placeholder="Chicken kottu" required></div>
                     <div class="mb-3"><label class="form-label">Price (Rs.)</label><input type="number" step="0.01" name="price" class="form-control" placeholder="750" required></div>
-                    <div class="mb-3"><label class="form-label">Canteen ID</label><input type="number" name="shopId" class="form-control" placeholder="1" required></div>
+                    <div class="mb-3"><label class="form-label">Shop ID</label><input type="number" name="shopId" class="form-control" placeholder="1" required></div>
                     <button type="submit" class="btn btn-brand w-100">Add to menu</button>
                 </form>
             </section>
