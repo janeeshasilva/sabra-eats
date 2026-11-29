@@ -8,7 +8,8 @@ import com.example.sabra_eats.entity.User;
 import com.example.sabra_eats.repository.CartRepository;
 import com.example.sabra_eats.repository.MenuItemRepository;
 import jakarta.servlet.http.HttpSession;
-import jakarta.transaction.Transactional;
+//import jakarta.transaction.Transactional;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -44,14 +45,21 @@ public class CartController {
                 .orElseThrow(() -> new IllegalArgumentException("Invalid item Id:" + itemId));
 
         // Cart එකට අලුත් අයිටම් එකක් හදනවා
-        Cart cartItem = new Cart();
-        cartItem.setUserId(user.getId()); // ලොග් වෙලා ඉන්න කෙනාගේ ID එක
-        cartItem.setMenuItemId(menuItem.getItem_id());
-        cartItem.setItemName(menuItem.getName());
-        cartItem.setPrice(menuItem.getPrice());
-        cartItem.setQuantity(1);
+        Cart cartItem = cartRepository
+                .findByUserIdAndMenuItemId(user.getId(), menuItem.getItem_id())
+                .orElse(null);
 
-        // Database එකට සේව් කරනවා
+        if (cartItem != null) {
+            cartItem.setQuantity(cartItem.getQuantity() + 1);
+        } else {
+            cartItem = new Cart();
+            cartItem.setUserId(user.getId());
+            cartItem.setMenuItemId(menuItem.getItem_id());
+            cartItem.setItemName(menuItem.getName());
+            cartItem.setPrice(menuItem.getPrice());
+            cartItem.setQuantity(1);
+        }
+
         cartRepository.save(cartItem);
         return "redirect:/shop/" + shopId; // ආපහු කඩේ මෙනු එකටම යනවා
     }
@@ -127,13 +135,18 @@ public class CartController {
         }
     }
 
-    // 5. Cart එකෙන් එක කෑමක් පමණක් මකා දැමීම
+    // 5. Cart එකෙන් එක කෑමක් මකා දැමීම
     @GetMapping("/cart/remove/{id}")
     public String removeFromCart(@PathVariable("id") Long id, HttpSession session) {
         User user = (User) session.getAttribute("loggedInUser");
-        if (user != null) {
-            cartRepository.deleteById(id); // අදාල කෑම එක Cart එකෙන් මකනවා
+        if (user == null) {
+            return "redirect:/login";
         }
-        return "redirect:/cart"; // ආපහු Cart එකටම එනවා
+
+        cartRepository.findById(id)
+                .filter(c -> c.getUserId().equals(user.getId()))
+                .ifPresent(cartRepository::delete);
+
+        return "redirect:/cart";
     }
 }
