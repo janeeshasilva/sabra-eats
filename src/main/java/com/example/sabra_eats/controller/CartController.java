@@ -46,8 +46,7 @@ public class CartController {
 
         // Cart එකට අලුත් අයිටම් එකක් හදනවා
         Cart cartItem = cartRepository
-                .findByUserIdAndMenuItemId(user.getId(), menuItem.getItem_id())
-                .orElse(null);
+                .findByUserIdAndMenuItemId(user.getId(), menuItem.getItem_id());
 
         if (cartItem != null) {
             cartItem.setQuantity(cartItem.getQuantity() + 1);
