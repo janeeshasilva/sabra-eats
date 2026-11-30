@@ -49,7 +49,6 @@ public class CartController {
         MenuItem menuItem = menuItemRepository.findById(itemId)
                 .orElseThrow(() -> new IllegalArgumentException("Invalid item Id:" + itemId));
 
-        // Me user ge cart eke me item eka kalin thiyenawada balanawa
         Cart cartItem = cartRepository
                 .findByUserIdAndMenuItemId(user.getId(), menuItem.getItem_id());
 
@@ -68,7 +67,27 @@ public class CartController {
         return "redirect:/shop/" + shopId;
     }
 
-    // 3a. Checkout form eka pennanawa
+    // 2. Cart page eka
+    @GetMapping("/cart")
+    public String viewCart(Model model, HttpSession session) {
+
+        User user = (User) session.getAttribute("loggedInUser");
+        if (user == null) {
+            return "redirect:/login";
+        }
+
+        List<Cart> cartItems = cartRepository.findByUserId(user.getId());
+
+        double grandTotal = cartItems.stream()
+                .mapToDouble(item -> item.getPrice() * item.getQuantity())
+                .sum();
+
+        model.addAttribute("cartItems", cartItems);
+        model.addAttribute("total", grandTotal);
+        return "cart";
+    }
+
+    // 3a. Checkout form eka
     @GetMapping("/cart/checkout")
     public String checkoutForm(HttpSession session, Model model) {
         User user = (User) session.getAttribute("loggedInUser");
