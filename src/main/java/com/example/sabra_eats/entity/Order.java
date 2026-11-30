@@ -14,6 +14,10 @@ public class Order {
     private String itemName;
     private double price;
     private int quantity;
+    private String phone;
+
+    @Column(length = 300)
+    private String address;
     private String status; // Pending ද Complete ද කියලා දැනගන්න
 
     // 🌟 අලුතින් එකතු කරපු Field එක (Database එකේ 'total_price' තීරුවට අදාළව)
@@ -34,6 +38,12 @@ public class Order {
 
     public int getQuantity() { return quantity; }
     public void setQuantity(int quantity) { this.quantity = quantity; }
+
+    public String getPhone() { return phone; }
+    public void setPhone(String phone) { this.phone = phone; }
+
+    public String getAddress() { return address; }
+    public void setAddress(String address) { this.address = address; }
 
     public String getStatus() { return status; }
     public void setStatus(String status) { this.status = status; }

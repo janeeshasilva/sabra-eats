@@ -7,19 +7,33 @@
 <main class="container py-4">
     <div class="d-flex justify-content-between align-items-center mb-4 gap-2 flex-wrap">
         <h1 class="mb-0">Admin dashboard 👨‍🍳</h1>
-        <a th:href="@{/}" class="btn btn-ghost">View shops</a>
+        <a th:href="@{/}" class="btn btn-ghost">View canteens</a>
     </div>
 
     <section class="panel mb-4">
         <h4 class="mb-3">Customer orders</h4>
         <div class="table-responsive">
             <table class="table table-hover align-middle mb-0">
-                <thead><tr><th>Order</th><th>User</th><th>Dish</th><th>Qty</th><th>Total</th><th>Status</th><th>Update status</th></tr></thead>
+                <thead>
+                <tr>
+                    <th>Order</th>
+                    <th>User</th>
+                    <th>Dish</th>
+                    <th>Phone</th>
+                    <th>Address</th>
+                    <th>Qty</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    <th>Update status</th>
+                </tr>
+                </thead>
                 <tbody>
                 <tr th:each="order : ${orders}">
                     <td th:text="'#' + ${order.order_id}">#1</td>
                     <td th:text="${order.userId}">10</td>
                     <td class="fw-bold" th:text="${order.itemName}">Kottu</td>
+                    <td th:text="${order.phone}">0771234567</td>
+                    <td style="min-width: 180px;" th:text="${order.address}">Address</td>
                     <td th:text="${order.quantity}">2</td>
                     <td th:text="'Rs. ' + ${#numbers.formatDecimal(order.totalPrice, 1, 'COMMA', 2, 'POINT')}">Rs. 0.00</td>
                     <td>
@@ -39,7 +53,9 @@
                         </form>
                     </td>
                 </tr>
-                <tr th:if="${#lists.isEmpty(orders)}"><td colspan="7" class="text-center text-muted py-4">No orders yet.</td></tr>
+                <tr th:if="${#lists.isEmpty(orders)}">
+                    <td colspan="9" class="text-center text-muted py-4">No orders yet.</td>
+                </tr>
                 </tbody>
             </table>
         </div>
@@ -50,13 +66,23 @@
             <section class="panel">
                 <h4 class="mb-3">Add a dish</h4>
                 <form th:action="@{/admin/menu/add}" method="post">
-                    <div class="mb-3"><label class="form-label">Dish name</label><input type="text" name="name" class="form-control" placeholder="Chicken kottu" required></div>
-                    <div class="mb-3"><label class="form-label">Price (Rs.)</label><input type="number" step="0.01" name="price" class="form-control" placeholder="750" required></div>
-                    <div class="mb-3"><label class="form-label">Shop ID</label><input type="number" name="shopId" class="form-control" placeholder="1" required></div>
+                    <div class="mb-3">
+                        <label class="form-label">Dish name</label>
+                        <input type="text" name="name" class="form-control" placeholder="Chicken kottu" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Price (Rs.)</label>
+                        <input type="number" step="0.01" name="price" class="form-control" placeholder="750" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Canteen ID</label>
+                        <input type="number" name="shopId" class="form-control" placeholder="1" required>
+                    </div>
                     <button type="submit" class="btn btn-brand w-100">Add to menu</button>
                 </form>
             </section>
         </div>
+
         <div class="col-lg-8">
             <section class="panel">
                 <h4 class="mb-3">Menu items</h4>
@@ -73,7 +99,9 @@
                                    onclick="return confirm('Delete this dish from the menu?');">Delete</a>
                             </td>
                         </tr>
-                        <tr th:if="${#lists.isEmpty(menuItems)}"><td colspan="4" class="text-center text-muted py-4">No dishes yet.</td></tr>
+                        <tr th:if="${#lists.isEmpty(menuItems)}">
+                            <td colspan="4" class="text-center text-muted py-4">No dishes yet.</td>
+                        </tr>
                         </tbody>
                     </table>
                 </div>

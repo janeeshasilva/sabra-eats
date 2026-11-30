@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Checkout')}"></head>
+<body>
+<nav th:replace="~{fragments :: navbar}"></nav>
+
+<main class="container py-4">
+    <h1 class="mb-4">Checkout</h1>
+
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <form class="panel" th:action="@{/cart/checkout}" method="post">
+                <h4 class="mb-3">Delivery details</h4>
+
+                <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold" for="phone">Phone number</label>
+                    <input id="phone" type="tel" inputmode="tel" name="phone" class="form-control"
+                           th:value="${phone}" placeholder="0771234567" maxlength="15" required>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label fw-semibold" for="address">Delivery address</label>
+                    <textarea id="address" name="address" rows="3" class="form-control" maxlength="300"
+                              placeholder="Faculty, hostel or building, room number, landmark"
+                              th:text="${address}" required></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-brand btn-lg w-100">Place order</button>
+                <a th:href="@{/cart}" class="btn btn-ghost w-100 mt-2">Back to cart</a>
+            </form>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="panel">
+                <h4 class="mb-3">Your order</h4>
+                <div class="d-flex justify-content-between mb-2" th:each="item : ${cartItems}">
+                    <span><span th:text="${item.quantity}">1</span> × <span th:text="${item.itemName}">Dish</span></span>
+                    <span th:text="'Rs. ' + ${#numbers.formatDecimal(item.price * item.quantity, 1, 'COMMA', 2, 'POINT')}">Rs. 0.00</span>
+                </div>
+                <hr>
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="text-muted">Total</span>
+                    <span class="price fs-3" th:text="'Rs. ' + ${#numbers.formatDecimal(total, 1, 'COMMA', 2, 'POINT')}">Rs. 0.00</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>
